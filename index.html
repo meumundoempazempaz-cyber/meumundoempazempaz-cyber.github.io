@@ -175,7 +175,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
 var zzB=document.getElementById('zzAbrir'),zzP=document.getElementById('zzPainel'),zzQ=document.getElementById('zzQ');
 zzB.onclick=function(){var o=zzP.style.display=='block';zzP.style.display=o?'none':'block';if(!o)zzQ.focus();};
 document.querySelectorAll('.zzLoja').forEach(function(a){a.addEventListener('click',function(e){var t=zzQ.value.trim();if(!t){e.preventDefault();zzQ.focus();return;}e.preventDefault();window.open(a.getAttribute('data-url')+encodeURIComponent(t+(a.getAttribute('data-suf')||'')),'_blank');});});
-<script>
+<div>
     <!-- Pastas do Meio -->
     <section class="glass rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
