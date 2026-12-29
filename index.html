@@ -190,6 +190,70 @@ function mpAdd(){var n=document.getElementById('mpNome').value.trim(),l=document
 function mpRender(){var hf=document.getElementById('mpFrases');if(!hf)return;hf.innerHTML='';mpFrases.forEach(function(s,i){var id='f'+i;if(mpOnly&&!mpIs(id))return;var d=document.createElement('div');d.className='mp-card';var p=document.createElement('p');p.textContent=s;d.appendChild(p);var b1=document.createElement('button');b1.textContent=mpCor(id);b1.onclick=function(){mpToggle(id)};d.appendChild(b1);var b2=document.createElement('button');b2.textContent='Baixar frase';b2.onclick=function(){mpBaixarFrase(i)};d.appendChild(b2);hf.appendChild(d)});var hm=document.getElementById('mpMusicas');hm.innerHTML='';mpTodas().forEach(function(m){if(mpOnly&&!mpIs(m.id))return;var d=document.createElement('div');d.className='mp-card';var p=document.createElement('p');p.textContent=m.t;d.appendChild(p);var b1=document.createElement('button');b1.textContent='Ouvir';b1.onclick=function(){window.open(m.u,'_blank')};d.appendChild(b1);var b2=document.createElement('button');b2.textContent=mpCor(m.id);b2.onclick=function(){mpToggle(m.id)};d.appendChild(b2);hm.appendChild(d)})}
 mpRender();
 </script>
+ <h2 style="text-align:center">🌐 Os meus outros lugares</h2>
+
+<a href="https://meumundoempazempaz-cyber.github.io"
+style="display:block;background:#2e7d32;color:#fff;text-decoration:none;font-weight:bold;font-size:17px;text-align:center;padding:15px;border-radius:12px;margin:10px 0">
+🏠 Site principal</a>
+
+<a href="https://meudiaempaz.blogspot.com"
+style="display:block;background:#ef6c00;color:#fff;text-decoration:none;font-weight:bold;font-size:17px;text-align:center;padding:15px;border-radius:12px;margin:10px 0">
+📝 Blog Meu Dia em Paz</a>
+
+<a href="https://meumundoempazempaz-cyber.github.io/novaesperancafutura"
+style="display:block;background:#7b1fa2;color:#fff;text-decoration:none;font-weight:bold;font-size:17px;text-align:center;padding:15px;border-radius:12px;margin:10px 0">
+🌱 Nova Esperança Futura</a>
+
+<a href="https://meu-mundo-em-paz.itch.io"
+style="display:block;background:#e53935;color:#fff;text-decoration:none;font-weight:bold;font-size:17px;text-align:center;padding:15px;border-radius:12px;margin:10px 0">
+🎮 itch.io: Meu Mundo em Paz</a>
+
+<a href="https://meu-dia-em-paz.itch.io/meu-mundo-em-paz"
+style="display:block;background:#1565c0;color:#fff;text-decoration:none;font-weight:bold;font-size:17px;text-align:center;padding:15px;border-radius:12px;margin:10px 0">
+🎮 itch.io: Meu Dia em Paz</a>      
+   <a href="https://meumundoempazempaz-cyber.github.io/baixar.html"
+style="display:block;background:#ff5722;color:#fff;text-decoration:none;font-weight:bold;font-size:19px;text-align:center;padding:16px;border-radius:12px;margin:10px 0">
+⬇️ BAIXAR AGORA</a> 
+    <style>
+#mmBox{font-family:Arial,sans-serif;margin:14px 0}
+#mmAbrir{width:100%;padding:18px;border:0;border-radius:18px;color:#fff;font-size:20px;font-weight:bold;background:#7b2ff7;cursor:pointer}
+#mmPainel{display:none;background:#141424;border-radius:20px;padding:14px;margin-top:12px}
+#mmQ{width:100%;box-sizing:border-box;padding:15px;border:0;border-radius:30px;font-size:17px;outline:none}
+.mmLoja{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:bold;padding:14px;border-radius:14px;margin-top:10px}
+</style>
+
+<div id="mmBox">
+<button id="mmAbrir" type="button">🎧 ESCUTA E ASSISTE 🎬</button>
+<div id="mmPainel">
+<input id="mmQ" type="search" placeholder="Escreve nome da música ou cantor">
+<a class="mmLoja" style="background:#00a651" target="_blank" rel="noopener" href="https://play.mdundo.com/search-results?term=" data-url="https://play.mdundo.com/search-results?term=">🎵 Mdundo</a>
+<a class="mmLoja" style="background:#ff7a00" target="_blank" rel="noopener" href="https://audiomack.com/search?q=" data-url="https://audiomack.com/search?q=">🎧 Audiomack</a>
+<a class="mmLoja" style="background:#1db954" target="_blank" rel="noopener" href="https://open.spotify.com/search/" data-url="https://open.spotify.com/search/">🟢 Spotify</a>
+<a class="mmLoja" style="background:#222" target="_blank" rel="noopener" href="https://music.apple.com/us/search?term=" data-url="https://music.apple.com/us/search?term=">🍎 Apple Music</a>
+<a class="mmLoja" style="background:#7b2ff7" target="_blank" rel="noopener" href="https://www.deezer.com/search/" data-url="https://www.deezer.com/search/">🎶 Deezer</a>
+<a class="mmLoja" style="background:#d93025" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=" data-url="https://www.youtube.com/results?search_query=">▶️ YouTube Música</a>
+<a class="mmLoja" style="background:#b3140b" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=" data-url="https://www.youtube.com/results?search_query=" data-suf=" clipe oficial">🎬 YouTube Vídeos</a>
+</div>
+</div>
+
+<script>
+var abrir=document.getElementById('mmAbrir');
+var painel=document.getElementById('mmPainel');
+var q=document.getElementById('mmQ');
+abrir.onclick=function(){
+  if(painel.style.display=='block'){painel.style.display='none';}
+  else{painel.style.display='block';q.focus();}
+};
+document.querySelectorAll('.mmLoja').forEach(function(a){
+  a.onclick=function(){
+    var t=q.value.trim();
+    if(!t){q.focus();return false;}
+    var termo=t+(a.getAttribute('data-suf')||'');
+    window.open(a.getAttribute('data-url')+encodeURIComponent(termo),'_blank');
+    return false;
+  };
+});
+</script>   
     <!-- Pastas do Meio -->
     <section class="glass rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
