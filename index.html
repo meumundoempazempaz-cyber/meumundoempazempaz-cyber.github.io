@@ -143,6 +143,53 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <div id="autorNunes" style="display:none; margin-top:20px; text-align:right; background:white; padding:10px; border-radius:8px;"><b>Autor: Nunes</b></div>
       </div>
     </div>
+       <style>
+#mpFavBox{background:#f4f8f5;color:#222;padding:14px;border-radius:12px;margin:16px 0}
+#mpFavBox button{background:#1a7a43;color:#fff;border:0;padding:10px 14px;border-radius:8px;margin:4px 2px;font-size:15px}
+#mpFavBox input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.mp-card{background:#fff;border-radius:12px;padding:12px;margin:10px 0}
+.mp-card p{font-size:17px;margin:0 0 8px}
+.mp-small{color:#666}
+</style>
+
+<div id="mpFavBox">
+<h2>❤️ Favoritas</h2>
+<p class="mp-small">Só neste telefone. Toca no coração para guardar.</p>
+<div>
+<button onclick="mpSet(false)">Todos</button>
+<button onclick="mpSet(true)">Só favoritas</button>
+<button onclick="mpBaixarFavs()">Baixar minhas favoritas</button>
+</div>
+<h3>Frases de paz</h3>
+<div id="mpFrases"></div>
+<h3>Músicas</h3>
+<div id="mpMusicas"></div>
+<h3>Adicionar minha música</h3>
+<input id="mpNome" placeholder="Nome da música">
+<input id="mpLink" placeholder="Cola link do YouTube">
+<button onclick="mpAdd()">Guardar música</button>
+</div>
+
+<script>
+var mpFrases=["Aquieta o teu coração, Deus está contigo.","Um dia de cada vez, com fé e calma.","A paz começa dentro de nós.","Mesmo no silêncio, Deus ouve a tua oração.","Não desistas, o teu amanhã pode ser melhor.","Respira fundo, entrega e confia."];
+var mpPadrao=[{t:"Louvor para orar",u:"https://www.youtube.com/results?search_query=louvor+para+orar"},{t:"Salmos cantados",u:"https://www.youtube.com/results?search_query=salmos+cantados+louvor"},{t:"Louvor da noite para descansar",u:"https://www.youtube.com/results?search_query=louvor+da+noite+para+descansar"}];
+function mpFavs(){try{return JSON.parse(localStorage.getItem('mp_favs')||'[]')}catch(e){return[]}}
+function mpSave(f){localStorage.setItem('mp_favs',JSON.stringify(f))}
+function mpIs(id){return mpFavs().indexOf(id)>=0}
+function mpToggle(id){var f=mpFavs(),i=f.indexOf(id);if(i>=0){f.splice(i,1)}else{f.push(id)}mpSave(f);mpRender()}
+function mpCustom(){try{return JSON.parse(localStorage.getItem('mp_musics')||'[]')}catch(e){return[]}}
+function mpSaveCustom(c){localStorage.setItem('mp_musics',JSON.stringify(c))}
+var mpOnly=false;
+function mpSet(v){mpOnly=v;mpRender()}
+function mpCor(id){return mpIs(id)?'❤️ Favorita':'🤍 Favoritar'}
+function mpBaixarTxt(nome,txt){var b=new Blob([txt],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function mpBaixarFrase(i){mpBaixarTxt('frase.txt',mpFrases[i])}
+function mpTodas(){var a=mpPadrao.map(function(m,i){return{id:'m'+i,t:m.t,u:m.u}});mpCustom().forEach(function(m,i){a.push({id:'c'+i,t:m.t,u:m.u})});return a}
+function mpBaixarFavs(){var t='Minhas favoritas - Meu Mundo em Paz\n\n';mpFrases.forEach(function(s,i){if(mpIs('f'+i))t+='FRASE: '+s+'\n'});mpTodas().forEach(function(m){if(mpIs(m.id))t+='MUSICA: '+m.t+' - '+m.u+'\n'});if(mpFavs().length===0)t+='Ainda não tens favoritas. Toca primeiro no coração.\n';mpBaixarTxt('minhas-favoritas.txt',t)}
+function mpAdd(){var n=document.getElementById('mpNome').value.trim(),l=document.getElementById('mpLink').value.trim();if(!l){alert('Cola primeiro o link do YouTube');return}var c=mpCustom();c.push({t:n||'Minha música',u:l});mpSaveCustom(c);document.getElementById('mpNome').value='';document.getElementById('mpLink').value='';var f=mpFavs(),id='c'+(c.length-1);if(f.indexOf(id)<0){f.push(id);mpSave(f)}mpRender()}
+function mpRender(){var hf=document.getElementById('mpFrases');if(!hf)return;hf.innerHTML='';mpFrases.forEach(function(s,i){var id='f'+i;if(mpOnly&&!mpIs(id))return;var d=document.createElement('div');d.className='mp-card';var p=document.createElement('p');p.textContent=s;d.appendChild(p);var b1=document.createElement('button');b1.textContent=mpCor(id);b1.onclick=function(){mpToggle(id)};d.appendChild(b1);var b2=document.createElement('button');b2.textContent='Baixar frase';b2.onclick=function(){mpBaixarFrase(i)};d.appendChild(b2);hf.appendChild(d)});var hm=document.getElementById('mpMusicas');hm.innerHTML='';mpTodas().forEach(function(m){if(mpOnly&&!mpIs(m.id))return;var d=document.createElement('div');d.className='mp-card';var p=document.createElement('p');p.textContent=m.t;d.appendChild(p);var b1=document.createElement('button');b1.textContent='Ouvir';b1.onclick=function(){window.open(m.u,'_blank')};d.appendChild(b1);var b2=document.createElement('button');b2.textContent=mpCor(m.id);b2.onclick=function(){mpToggle(m.id)};d.appendChild(b2);hm.appendChild(d)})}
+mpRender();
+</script>
     <!-- Pastas do Meio -->
     <section class="glass rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
