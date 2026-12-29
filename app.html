@@ -69,7 +69,7 @@ frases.forEach(function(s,i){var id='f'+i;if(onlyFav&&!isFav(id))return;var d=do
 var hm=document.getElementById('musicas');hm.innerHTML='';
 allMusicas().forEach(function(m){if(onlyFav&&!isFav(m.id))return;var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=m.t;d.appendChild(p);var b1=document.createElement('button');b1.textContent='Ouvir';b1.onclick=function(){window.open(m.u,'_blank')};d.appendChild(b1);var b2=document.createElement('button');b2.textContent=cor(m.id);b2.onclick=function(){toggle(m.id)};d.appendChild(b2);var b3=document.createElement('button');b3.textContent='Partilhar';b3.onclick=function(){partilhar(m.t+' '+m.u)};d.appendChild(b3);hm.appendChild(d)});
 }
-render(); 
+render();
 </script>
 <h2 style="text-align:center">🌐 Os meus outros lugares</h2>
 
@@ -91,7 +91,7 @@ style="display:block;background:#e53935;color:#fff;text-decoration:none;font-wei
 
 <a href="https://meu-dia-em-paz.itch.io/meu-mundo-em-paz"
 style="display:block;background:#1565c0;color:#fff;text-decoration:none;font-weight:bold;font-size:17px;text-align:center;padding:15px;border-radius:12px;margin:10px 0">
-🎮 itch.io: Meu Dia em Paz</a>
+🎮 itch.io: Meu Dia em Paz</a> 
 <a href="https://meumundoempazempaz-cyber.github.io/baixar.html"
 style="display:block;background:#ff5722;color:#fff;text-decoration:none;font-weight:bold;font-size:19px;text-align:center;padding:16px;border-radius:12px;margin:10px 0">
 ⬇️ BAIXAR AGORA</a>  
