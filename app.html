@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Mundo em Paz APP</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:16px;background:#f4f8f5;color:#222}
+button{background:#1a7a43;color:#fff;border:0;padding:10px 14px;border-radius:8px;margin:4px 2px;font-size:15px}
+input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.card{background:#fff;border-radius:12px;padding:12px;margin:10px 0}
+.card p{font-size:17px}
+.small{color:#666}
+</style>
+</head>
+<body>
+<h1>Meu Mundo em Paz</h1>
+<p class="small">Só do APP: guarda favoritas neste telefone</p>
+<div>
+<button onclick="setFilter(false)">Todos</button>
+<button onclick="setFilter(true)">Só favoritas</button>
+<button onclick="baixarFavs()">Baixar minhas favoritas</button>
+</div>
+
+<h2>Frases de paz</h2>
+<div id="frases"></div>
+
+<h2>Músicas do YouTube</h2>
+<div id="musicas"></div>
+
+<h2>Adicionar minha música</h2>
+<input id="nome" placeholder="Nome da música">
+<input id="link" placeholder="Cola link do YouTube">
+<button onclick="addMusica()">Guardar música</button>
+<p class="small">Depois ela fica na tua lista e podes favoritar.</p>
+
+<script>
+var frases=[
+"Aquieta o teu coração, Deus está contigo.",
+"Um dia de cada vez, com fé e calma.",
+"A paz começa dentro de nós.",
+"Mesmo no silêncio, Deus ouve a tua oração.",
+"Não desistas, o teu amanhã pode ser melhor.",
+"Respira fundo, entrega e confia."
+];
+var musicasPadrao=[
+{t:"Louvor para orar",u:"https://www.youtube.com/results?search_query=louvor+para+orar"},
+{t:"Salmos cantados",u:"https://www.youtube.com/results?search_query=salmos+cantados+louvor"},
+{t:"Louvor da noite para descansar",u:"https://www.youtube.com/results?search_query=louvor+da+noite+para+descansar"}
+];
+function favs(){try{return JSON.parse(localStorage.getItem('mp_favs')||'[]')}catch(e){return[]}}
+function saveFavs(f){localStorage.setItem('mp_favs',JSON.stringify(f))}
+function isFav(id){return favs().indexOf(id)>=0}
+function toggle(id){var f=favs();var i=f.indexOf(id);if(i>=0){f.splice(i,1)}else{f.push(id)}saveFavs(f);render()}
+function custom(){try{return JSON.parse(localStorage.getItem('mp_musics')||'[]')}catch(e){return[]}}
+function saveCustom(c){localStorage.setItem('mp_musics',JSON.stringify(c))}
+var onlyFav=false;
+function setFilter(v){onlyFav=v;render()}
+function cor(id){return isFav(id)?'❤️ Favorita':'🤍 Favoritar'}
+function partilhar(txt){window.open('https://wa.me/?text='+encodeURIComponent(txt))}
+function baixarTexto(nome,txt){var b=new Blob([txt],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.click()}
+function baixarFrase(i){baixarTexto('frase.txt',frases[i])}
+function allMusicas(){var arr=musicasPadrao.map(function(m,i){return{id:'m'+i,t:m.t,u:m.u}});custom().forEach(function(m,i){arr.push({id:'c'+i,t:m.t,u:m.u})});return arr}
+function baixarFavs(){var txt='Minhas favoritas - Meu Mundo em Paz\n\n';frases.forEach(function(s,i){if(isFav('f'+i)){txt+='FRASE: '+s+'\n'}});allMusicas().forEach(function(m){if(isFav(m.id)){txt+='MUSICA: '+m.t+' - '+m.u+'\n'}});if(favs().length===0){txt+='Ainda nao tens favoritas. Clica no coracao primeiro.\n'}baixarTexto('minhas-favoritas.txt',txt)}
+function addMusica(){var nome=document.getElementById('nome').value.trim();var link=document.getElementById('link').value.trim();if(!link){alert('Cola primeiro o link do YouTube');return}var c=custom();c.push({t:nome||'Minha musica',u:link});saveCustom(c);document.getElementById('nome').value='';document.getElementById('link').value='';var f=favs();var id='c'+(c.length-1);if(f.indexOf(id)<0){f.push(id);saveFavs(f)}render()}
+function render(){
+var hf=document.getElementById('frases');hf.innerHTML='';
+frases.forEach(function(s,i){var id='f'+i;if(onlyFav&&!isFav(id))return;var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=s;d.appendChild(p);var b1=document.createElement('button');b1.textContent=cor(id);b1.onclick=function(){toggle(id)};d.appendChild(b1);var b2=document.createElement('button');b2.textContent='Partilhar';b2.onclick=function(){partilhar(s)};d.appendChild(b2);var b3=document.createElement('button');b3.textContent='Baixar frase';b3.onclick=function(){baixarFrase(i)};d.appendChild(b3);hf.appendChild(d)});
+var hm=document.getElementById('musicas');hm.innerHTML='';
+allMusicas().forEach(function(m){if(onlyFav&&!isFav(m.id))return;var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=m.t;d.appendChild(p);var b1=document.createElement('button');b1.textContent='Ouvir';b1.onclick=function(){window.open(m.u,'_blank')};d.appendChild(b1);var b2=document.createElement('button');b2.textContent=cor(m.id);b2.onclick=function(){toggle(m.id)};d.appendChild(b2);var b3=document.createElement('button');b3.textContent='Partilhar';b3.onclick=function(){partilhar(m.t+' '+m.u)};d.appendChild(b3);hm.appendChild(d)});
+}
+render();
+</script>
+</body>
+</html>
