@@ -38,97 +38,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
 
 <body class="min-h-screen flex flex-col w-full">
 <div id="toast-box"></div>
-  <style>
-button[id^="pub-btn-"],
-button[id^="grid-btn-"],
-[data-program],
-#mpFavBox button{
-background:transparent!important;
-border:0!important;
-box-shadow:none!important;
-display:flex!important;
-flex-direction:column!important;
-align-items:center!important;
-gap:6px!important;
-padding:6px 2px!important;
-min-width:72px!important;
-box-sizing:border-box!important;
-text-align:center!important;
-font-size:12px!important;
-font-weight:600!important;
-color:#263238!important;
-font-family:inherit!important;
-text-decoration:none!important;
-}
-button[id^="pub-btn-"]>:first-child,
-button[id^="grid-btn-"]>:first-child,
-[data-program]>:first-child,
-#mpFavBox button>:first-child{
-width:64px!important;
-height:64px!important;
-min-width:64px!important;
-border-radius:50%!important;
-display:flex!important;
-align-items:center!important;
-justify-content:center!important;
-font-size:30px!important;
-line-height:1!important;
-color:#fff!important;
-flex-shrink:0!important;
-object-fit:cover!important;
-overflow:hidden!important;
-box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
-}
-[data-program]>:not(:first-child){
-text-align:center!important;
-}
-</style>
-<script>
-document.addEventListener(
-'DOMContentLoaded',function(){
-var s='button[id^="pub-btn-"],'
-+'button[id^="grid-btn-"],'
-+'[data-program],'
-+'#mpFavBox button';
-document.querySelectorAll(s)
-.forEach(function(b,i){
-var ic=b.querySelector(
-':scope>:first-child');
-if(!ic){
-var txt=b.textContent.trim();
-if(!txt)return;
-var ch=[...txt][0];
-if(/[A-Za-z0-9]/.test(ch))return;
-var rest=txt.slice(ch.length).trim();
-b.innerHTML='';
-ic=document.createElement('span');
-ic.textContent=ch;
-ic.style.cssText=
-'width:64px;height:64px;'
-+'min-width:64px;'
-+'border-radius:50%;'
-+'display:flex;'
-+'align-items:center;'
-+'justify-content:center;'
-+'font-size:30px;'
-+'color:#fff;flex-shrink:0;'
-+'box-shadow:0 4px 12px '
-+'rgba(0,0,0,.18)';
-b.appendChild(ic);
-if(rest){
-var lb=document.createElement('span');
-lb.textContent=rest;
-b.appendChild(lb);
-}
-}
-var h=(i*47)%360;
-ic.style.background=
-'linear-gradient(135deg,'
-+'hsl('+h+',85%,62%),'
-+'hsl('+((h+40)%360)+',85%,52%))';
-});
-});
-</script>                   
+               
 <!-- VISTA PÚBLICA -->
 <div id="public-view" class="flex-1 flex flex-col w-full min-w-0">
   <header class="bg-gradient-to-r from-[#092840] via-[#0f3d5e] to-[#155882] text-white sticky top-0 z-30 shadow-lg w-full min-h-[72px]">
@@ -239,6 +149,141 @@ ic.style.background=
         <div id="autorNunes" style="display:none; margin-top:20px; text-align:right; background:white; padding:10px; border-radius:8px;"><b>Autor: Nunes</b></div>
       </div>
     </div>
+   <div id="nefBolas">
+<input class="nef-search" id="nefSearch" placeholder="🔍 Pesquisar pasta...">
+<div class="nef-grid" id="nefGrid"></div>
+<div class="nef-view" id="nefView" style="display:none">
+<h2 id="nefTitle" style="margin:0 0 8px;font-size:20px"></h2>
+<div id="nefBody"></div>
+<button class="nef-btn nef-btn2" onclick="nefBack()">← Voltar</button>
+</div>
+</div>
+<style>
+#nefBolas{max-width:430px;margin:12px auto;font-family:Arial,sans-serif}
+#nefBolas .nef-search{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;margin-bottom:12px;box-sizing:border-box}
+#nefBolas .nef-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+#nefBolas .nef-folder{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 2px;font-size:12px;font-weight:600;color:#263238;text-align:center;cursor:pointer}
+#nefBolas .nef-ic{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+#nefBolas .nef-view{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-top:12px}
+#nefBolas .nef-btn{display:block;width:100%;padding:12px;margin:8px 0;border:0;border-radius:12px;background:#2e7d32;color:#fff;font-size:15px;cursor:pointer}
+#nefBolas .nef-btn2{background:#c9a227}
+#nefBolas textarea{width:100%;min-height:100px;border-radius:12px;padding:12px;border:1px solid #ddd;font-size:15px;box-sizing:border-box}
+#nefBolas input[type=range]{width:100%}
+body.dark #nefBolas .nef-folder{color:#fff}
+body.dark #nefBolas .nef-view{background:#37474f;color:#fff}
+</style>
+<script>
+var nefFolders=[
+["🙏","Louvor","louvor gospel","yt"],["🕊️","Paz","paz louvor","yt"],
+["💡","Conselho","conselho bíblico","yt"],["😊","Alegria","louvor alegria gospel","yt"],
+["🌅","Nova Esperança","nova esperança louvor","yt"],["✨","Milagre","milagre testemunho gospel","yt"],
+["🙌","Orações","oração forte","yt"],["🎤","Pregações","pregação evangélica","yt"],
+["🎶","Louvores Antigos","hinos antigos louvor","yt"],["📖","Estudo Bíblico","","bible"],
+["🌐","Biblioteca Online","https://www.jw.org/pt/biblioteca/","link"],["🎹","Amapiano Gospel","amapiano gospel","yt"],
+["🔗","JW.org","https://www.jw.org/pt/","link"],["📜","Evangelho","evangelho pregação","yt"],
+["🎵","Cânticos JW","cânticos jw","yt"],["🎲","Jogo da Palavra","","game"],
+["🧸","Crianças","histórias bíblicas crianças","yt"],["📕","Bíblia","","bible"],
+["📔","Diário","","diary"],["🏠","Família Unida","família unida louvor","yt"],
+["🌧️","Som de Chuva","rain","sound"],["👶","Som de Criança","child","sound"],
+["📚","Som para Estudar","study","sound"],["🌙","Som para Dormir","sleep","sound"],
+["📰","Meu Dia em Paz","https://meudiaempaz.blogspot.com","blog"],
+["🎮","Jogos","https://meu-dia-em-paz.itch.io/meu-mundo-em-paz","itch"],
+["⬇️","Baixar HTML","https://meumundoempazempaz-cyber.github.io/baixar.html","baixar"],
+["🏡","Site Principal","https://meumundoempazempaz-cyber.github.io","link"],
+["🌍","Meu Mundo em Paz","","custom"]];
+var nefAc=null,nefGain=null,nefPlaying=false,nefWord='',nefSoundType='rain';
+function nefRender(q){
+q=(q||'').toLowerCase();
+var h='';
+nefFolders.forEach(function(f,i){
+if(f[1].toLowerCase().indexOf(q)<0)return;
+var hue=(i*47)%360;
+var g='linear-gradient(135deg,hsl('+hue+',85%,62%),hsl('+((hue+40)%360)+',85%,52%))';
+h+='<button class="nef-folder" onclick="nefOpen('+i+')">'
++'<span class="nef-ic" style="background:'+g+'">'+f[0]+'</span>'
++'<span>'+f[1]+'</span></button>';
+});
+document.getElementById('nefGrid').innerHTML=h;
+}
+function nefOpen(i){
+var f=nefFolders[i];
+document.getElementById('nefTitle').textContent=f[0]+' '+f[1];
+document.getElementById('nefGrid').style.display='none';
+document.getElementById('nefSearch').style.display='none';
+var v=document.getElementById('nefView');v.style.display='block';
+var b=document.getElementById('nefBody');b.innerHTML='';
+if(f[3]==='yt'){
+b.innerHTML='<button class="nef-btn" onclick="window.open(\'https://www.youtube.com/results?search_query='+encodeURIComponent(f[2])+'\',\'_blank\')">▶ YouTube</button>'
++'<button class="nef-btn nef-btn2" onclick="window.open(\'https://www.google.com/search?q='+encodeURIComponent(f[2])+'\',\'_blank\')">🔍 Google</button>';
+}else if(f[3]==='bible'){
+b.innerHTML='<button class="nef-btn" onclick="window.open(\'https://www.jw.org/pt/biblioteca/biblia/\',\'_blank\')">Bíblia online JW</button>'
++'<button class="nef-btn nef-btn2" onclick="window.open(\'https://www.bible.com/pt\',\'_blank\')">Bíblia em português</button>';
+}else if(f[3]==='diary'){
+b.innerHTML='<textarea id="nefDiary" placeholder="Escreve aqui...">'+(localStorage.getItem('nef_diario')||'')+'</textarea>'
++'<button class="nef-btn" onclick="nefSave()">Guardar diário</button>';
+}else if(f[3]==='game'){
+nefStartGame();
+}else if(f[3]==='sound'){
+nefSoundType=f[2];
+b.innerHTML='<button class="nef-btn" id="nefPlay" onclick="nefToggleSound()">▶ Tocar som</button>'
++'<p>🔊 Volume</p><input type="range" id="nefVol" min="0" max="100" value="50">';
+document.getElementById('nefVol').oninput=function(e){
+if(nefGain)nefGain.gain.value=e.target.value/100*0.5;
+};
+}else if(f[3]==='custom'){
+var L=[["Site principal","https://meumundoempazempaz-cyber.github.io"],["Baixar HTML/App","https://meumundoempazempaz-cyber.github.io/baixar.html"],["Jogos itch.io","https://meu-dia-em-paz.itch.io/meu-mundo-em-paz"],["Meu Dia em Paz (Blog)","https://meudiaempaz.blogspot.com"],["JW.org","https://www.jw.org/pt/"]];
+b.innerHTML=L.map(function(x){return '<button class="nef-btn" onclick="window.open(\''+x[1]+'\',\'_blank\')">'+x[0]+'</button>';}).join('');
+}else{
+b.innerHTML='<button class="nef-btn" onclick="window.open(\''+f[2]+'\',\'_blank\')">Abrir</button>';
+}
+v.scrollIntoView();
+}
+function nefBack(){
+if(nefPlaying&&nefAc){nefAc.close();nefAc=null;nefPlaying=false;}
+document.getElementById('nefView').style.display='none';
+document.getElementById('nefGrid').style.display='grid';
+document.getElementById('nefSearch').style.display='block';
+document.getElementById('nefBolas').scrollIntoView();
+}
+function nefSave(){
+localStorage.setItem('nef_diario',document.getElementById('nefDiary').value);
+alert('Guardado');
+}
+function nefToggleSound(){
+var btn=document.getElementById('nefPlay');
+if(nefPlaying){nefAc.close();nefAc=null;nefPlaying=false;btn.textContent='▶ Tocar som';return;}
+var F={rain:500,study:280,sleep:180,child:750};
+nefAc=new (window.AudioContext||window.webkitAudioContext)();
+var len=2*nefAc.sampleRate,buf=nefAc.createBuffer(1,len,nefAc.sampleRate),d=buf.getChannelData(0);
+for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+var src=nefAc.createBufferSource();src.buffer=buf;src.loop=true;
+var flt=nefAc.createBiquadFilter();flt.type='lowpass';flt.frequency.value=F[nefSoundType]||400;
+nefGain=nefAc.createGain();
+var vol=document.getElementById('nefVol');
+nefGain.gain.value=(vol?vol.value:50)/100*0.5;
+src.connect(flt);flt.connect(nefGain);nefGain.connect(nefAc.destination);src.start();
+nefPlaying=true;btn.textContent='⏸ Parar som';
+}
+function nefStartGame(){
+var W=['ESPERANÇA','BÍBLIA','ORAÇÃO','LOUVOR','FÉ','PAZ','AMOR','MILAGRE'];
+nefWord=W[Math.floor(Math.random()*W.length)];
+var scr=nefWord.split('').sort(function(){return Math.random()-0.5}).join('');
+document.getElementById('nefBody').innerHTML=
+'<p style="font-size:24px;letter-spacing:4px;text-align:center">'+scr+'</p>'
++'<input id="nefGuess" placeholder="Qual é a palavra?" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:15px;box-sizing:border-box">'
++'<button class="nef-btn" onclick="nefCheck()">Verificar</button>'
++'<p id="nefRes"></p>';
+}
+function nefCheck(){
+var v=document.getElementById('nefGuess').value.trim().toUpperCase();
+document.getElementById('nefRes').textContent=(v===nefWord)?'🎉 Certo! Parabéns!':'Tenta outra vez, pensa na Bíblia.';
+}
+nefRender('');
+document.getElementById('nefSearch').oninput=function(e){nefRender(e.target.value);};
+var nefMain=document.querySelector('main');
+if(nefMain){nefMain.insertBefore(document.getElementById('nefBolas'),nefMain.firstChild);}
+else{document.body.insertBefore(document.getElementById('nefBolas'),document.body.firstChild);}
+</script>
        <style>
 #mpFavBox{background:#f4f8f5;color:#222;padding:14px;border-radius:12px;margin:16px 0}
 #mpFavBox button{background:#1a7a43;color:#fff;border:0;padding:10px 14px;border-radius:8px;margin:4px 2px;font-size:15px}
