@@ -4218,56 +4218,6 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script> 
- <style>
-.grid>*,
-button[id^="pub-btn-"],
-button[id^="grid-btn-"],
-[data-program]{
-background:transparent!important;
-border:0!important;
-box-shadow:none!important;
-display:flex!important;
-flex-direction:column!important;
-align-items:center!important;
-gap:6px!important;
-padding:6px 2px!important;
-text-align:center!important;
-font-size:12px!important;
-font-weight:600!important;
-color:#263238!important;
-}
-.grid>*:first-child,
-button[id^="pub-btn-"]>:first-child,
-button[id^="grid-btn-"]>:first-child,
-[data-program]>:first-child{
-width:64px!important;
-height:64px!important;
-border-radius:50%!important;
-display:flex!important;
-align-items:center!important;
-justify-content:center!important;
-font-size:30px!important;
-color:#fff!important;
-flex-shrink:0!important;
-box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
-}
-</style>
-<script>
-var s='button[id^="pub-btn-"],'
-+'button[id^="grid-btn-"],'
-+'[data-program],.grid>*';
-document.querySelectorAll(s)
-.forEach(function(b,i){
-var h=(i*47)%360;
-var ic=b.querySelector(':scope>:first-child');
-if(ic){
-ic.style.background=
-'linear-gradient(135deg,'
-+'hsl('+h+',85%,62%),'
-+'hsl('+((h+40)%360)+',85%,52%))';
-}
-});
 </script>
 </body>
 </html>
