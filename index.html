@@ -8,7 +8,38 @@
 <meta name="theme-color" content="#0f3d5e">
 <link rel="manifest" href="./manifest.json">
 <title>Meu mundo em paz — APP Super ++</title><meta property="og:image" content="https://meumundoempazempaz-cyber.github.io/IMG-20261212-WA4901.jpg">
-</head><body><div id="intro" style="position:fixed;inset:0;z-index:9999;background:#000">
+</head><body><style>
+:root{--p1:#7c3aed;--p2:#06b6d4;--p3:#f59e0b;--wa:#25d366}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,Arial,sans-serif!important;font-size:17px!important;line-height:1.7!important;letter-spacing:.2px!important;color:#fff!important;background:radial-gradient(900px 500px at 15% 0%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 500px at 90% 10%,rgba(6,182,212,.28),transparent 60%),radial-gradient(700px 600px at 50% 100%,rgba(245,158,11,.20),transparent 60%),#070812!important}
+img{max-width:100%!important;height:auto!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(0,0,0,.38)!important}
+p,span,a,button,li,div{line-height:1.65!important}
+button,a{-webkit-tap-highlight-color:transparent}
+.pro-img{animation:proFade .8s ease both}
+@keyframes proFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pro-menu-btn{position:fixed;top:14px;right:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,15,30,.72);color:#fff;font-size:26px;line-height:1;backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.4);cursor:pointer}
+.pro-menu{position:fixed;top:70px;right:14px;z-index:9999;width:210px;padding:10px;border-radius:20px;background:rgba(15,15,30,.92);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
+.pro-menu.on{display:block;animation:proFade .25s ease both}
+.pro-menu button{display:block;width:100%;text-align:left;padding:13px 14px;margin:4px 0;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer}
+.pro-menu button:active{transform:scale(.98)}
+.pro-float{position:fixed;z-index:9999;border:0;cursor:pointer;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.pro-wa{right:14px;bottom:16px;padding:14px 18px;border-radius:999px;background:linear-gradient(135deg,var(--wa),#128c7e);font-size:16px;font-weight:800}
+.pro-top{left:14px;bottom:16px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));font-size:22px;font-weight:900}
+.pro-float:active{transform:scale(.96)}
+@media(max-width:640px){body{font-size:16px!important}.pro-wa{padding:13px 16px}}
+</style>
+<button class="pro-menu-btn" onclick="document.getElementById('proMenu').classList.toggle('on')" aria-label="Menu">⋮</button>
+<div id="proMenu" class="pro-menu">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'});document.getElementById('proMenu').classList.remove('on')">Início</button>
+<button onclick="var i=document.querySelector('img');if(i)i.scrollIntoView({behavior:'smooth'});document.getElementById('proMenu').classList.remove('on')">Ver fotos</button>
+<button onclick="proAtendimento()">Atendimento</button>
+</div>
+<button class="pro-float pro-wa" onclick="proAtendimento()">WhatsApp</button>
+<button class="pro-float pro-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar acima">↑</button>
+<script>
+function proAtendimento(){var m=document.getElementById('atendimentoModal');if(m){m.style.display='flex'}else{window.scrollTo({top:0,behavior:'smooth'})}}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img').forEach(function(x){x.classList.add('pro-img')})});
+</script><div id="intro" style="position:fixed;inset:0;z-index:9999;background:#000">
 <img src="IMG-20261231-WA9663.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <img src="IMG-20261231-WA0860.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <img src="IMG-20261231-WA6094.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
