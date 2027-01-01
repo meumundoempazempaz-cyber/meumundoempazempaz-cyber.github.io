@@ -8,7 +8,83 @@
 <meta name="theme-color" content="#0f3d5e">
 <link rel="manifest" href="./manifest.json">
 <title>Meu mundo em paz — APP Super ++</title><meta property="og:image" content="https://meumundoempazempaz-cyber.github.io/IMG-20261212-WA4901.jpg">
-</head><body></body><div id="intro" style="position:fixed;inset:0;z-index:9999;background:#000">
+</head><body><style>
+ins.adsbygoogle{display:block;margin:28px auto}
+.pro-menu-btn,.pro-menu,.pro-float{display:none!important}
+#menu3 a{display:block;color:#fff;text-decoration:none;padding:14px 12px;font-size:17px;border-bottom:1px solid rgba(255,255,255,.14)}
+#menu3 a:last-child{border-bottom:none}
+#defs3{background:#0b1220;border-radius:12px;margin:8px 0;padding:4px}
+#defs3 a{font-size:15px;padding:12px}
+.defTit{color:#fbbf24;font-size:13px;font-weight:bold;padding:10px 12px 2px}
+</style>
+<button id="btnMenu3" style="position:fixed;top:12px;right:12px;z-index:99999;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.72);color:#fff;font-size:24px;">⋮</button>
+<div id="menu3" style="display:none;position:fixed;top:62px;right:12px;z-index:99999;width:220px;max-height:75vh;overflow:auto;background:#111827;border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:Arial,sans-serif;">
+<a href="#" onclick="fecharMenu3();window.scrollTo({top:0,behavior:'smooth'});return false;">Início</a>
+<a href="#" onclick="fecharMenu3();var i=document.querySelector('#intro img')||document.querySelector('img');if(i)i.scrollIntoView({behavior:'smooth'});return false;">Trabalhos e fotos</a>
+<a href="#" onclick="fecharMenu3();var a=document.querySelector('ins.adsbygoogle')||document.querySelector('ins');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});}else{alert('Anúncios ainda a carregar. Tente daqui a pouco.');}return false;">Anúncios</a>
+<a href="#" onclick="fecharMenu3();proAtendimento();return false;">Falar connosco</a>
+<a href="#" onclick="fecharMenu3();proShare();return false;">Partilhar para viralizar</a>
+<a href="#" onclick="var d=document.getElementById('defs3');d.style.display=d.style.display=='block'?'none':'block';return false;">⚙ Definições</a>
+<div id="defs3" style="display:none">
+<div class="defTit">Idioma (Google Tradutor)</div>
+<a href="#" onclick="traduzir3('pt');return false;">Português</a>
+<a href="#" onclick="traduzir3('en');return false;">English</a>
+<a href="#" onclick="traduzir3('fr');return false;">Français</a>
+<a href="#" onclick="traduzir3('es');return false;">Español</a>
+<div class="defTit">Texto e ecrã</div>
+<a href="#" onclick="fecharMenu3();var c=parseFloat(getComputedStyle(document.body).fontSize)||16;document.body.style.fontSize=(c+2)+'px';return false;">Letras maiores</a>
+<a href="#" onclick="fecharMenu3();document.body.style.fontSize='';return false;">Letras normais</a>
+<a href="#" onclick="fecharMenu3();if(document.fullscreenElement){document.exitFullscreen();}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}return false;">Ecrã inteiro</a>
+<a href="#" onclick="fecharMenu3();location.reload();return false;">Atualizar página</a>
+<div class="defTit">Página</div>
+<a href="#" onclick="fecharMenu3();var q=prompt('O que procura?');if(q){if(!window.find(q))alert('Não encontrei nesta página.');}return false;">Procurar neste site</a>
+<a href="#" onclick="fecharMenu3();window.print();return false;">Imprimir página</a>
+<a href="#" onclick="fecharMenu3();history.back();return false;">Voltar atrás</a>
+<a href="#" onclick="fecharMenu3();if(navigator.clipboard){navigator.clipboard.writeText(location.href);}alert('Link copiado');return false;">Copiar link</a>
+</div>
+</div>
+<script>
+function fecharMenu3(){var m=document.getElementById('menu3');if(m)m.style.display='none';}
+function traduzir3(l){fecharMenu3();window.open('https://translate.google.com/translate?sl=auto&tl='+l+'&u='+encodeURIComponent(location.href),'_blank');}
+function proAtendimento(){var m=document.getElementById('atendimentoModal');if(m){m.style.display='flex';}else{window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}}
+function proShare(){if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){});}else{window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank');}}
+(function(){
+var ms=document.querySelectorAll('#menu3');
+for(var i=0;i<ms.length-1;i++){ms[i].remove();}
+var bs=document.querySelectorAll('#btnMenu3');
+for(var j=0;j<bs.length-1;j++){bs[j].remove();}
+var defs=document.getElementById('defs3');
+if(!defs)return;
+function encontrar50(t){
+window.scrollTo(0,0);
+setTimeout(function(){
+try{
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+if(n.parentElement&&n.parentElement.closest&&n.parentElement.closest('#menu3'))return NodeFilter.FILTER_REJECT;
+return n.nodeValue.toLowerCase().indexOf(t.toLowerCase())>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+}});
+var nd=w.nextNode();
+if(nd&&nd.parentElement){nd.parentElement.scrollIntoView({behavior:'smooth',block:'center'});}
+else alert('Não encontrei "' + t + '" nesta página.');
+}catch(e){alert('Não encontrei "' + t + '" nesta página.');}
+},120);
+}
+var tit=document.createElement('div');
+tit.className='defTit';
+tit.textContent='Procurar por palavra';
+defs.appendChild(tit);
+var nomes=['Fotos','Trabalhos','Serviços','Preços','Promoções','Novidades','Anúncios','Localização','Mapa','Horário','Contacto','Telefone','WhatsApp','Atendimento','Cliente','Pedido','Encomenda','Entrega','Qualidade','Garantia','Equipa','Sobre','Avaliações','Comentários','Perguntas','Ajuda','Facebook','Instagram','TikTok','YouTube','E-mail','Morada','Comprar','Vender','Pagar','Online','Moçambique','Cidade','Província','Termos','Privacidade','Apoio','Suporte','Galeria','Vídeos','Imagens','Ofertas','Descontos','Novo','Popular','Top'];
+nomes.forEach(function(n){
+var a=document.createElement('a');
+a.href='#';
+a.textContent=n;
+a.onclick=function(e){e.preventDefault();fecharMenu3();encontrar50(n);};
+defs.appendChild(a);
+});
+})();
+var btn=document.getElementById('btnMenu3');
+if(btn){btn.onclick=function(){var m=document.getElementById('menu3');if(m)m.style.display=m.style.display=='block'?'none':'block';};}
+</script><div id="intro" style="position:fixed;inset:0;z-index:9999;background:#000">
 <img src="IMG-20261231-WA9663.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <img src="IMG-20261231-WA0860.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <img src="IMG-20261231-WA6094.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
@@ -18,74 +94,7 @@
 </div>
 <script>
 let a=document.querySelectorAll('#intro img'),i=0;
-let t=setInterval(()=>{a[i].style.display='none';i++;if(i>=a.length){clearInterval(t);document.getElementById('intro').style.display='none'}else{a[i].style.display='block'}},2000);
-</script>
-<style>
-ins.adsbygoogle{display:block;margin:28px auto}
-</style>
-<style>
-.pro-menu-btn,.pro-menu,.pro-float{display:none!important}
-#menu3 a{display:block;color:#fff;text-decoration:none;padding:13px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.14)}
-#menu3 a:last-child{border-bottom:none}
-</style>
-<button onclick="var m=document.getElementById('menu3');m.style.display=m.style.display=='block'?'none':'block'" style="position:fixed;top:12px;right:12px;z-index:99999;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.72);color:#fff;font-size:24px;">⋮</button>
-<div id="menu3" style="display:none;position:fixed;top:62px;right:12px;z-index:99999;width:220px;max-height:75vh;overflow:auto;background:#111827;border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:Arial,sans-serif;">
-<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});document.getElementById('menu3').style.display='none';return false;">Início</a>
-<a href="#" onclick="var i=document.querySelector('img');if(i)i.scrollIntoView({behavior:'smooth'});document.getElementById('menu3').style.display='none';return false;">Trabalhos e fotos</a>
-<a href="#" onclick="var a=document.querySelector('ins');if(a)a.scrollIntoView({behavior:'smooth'});document.getElementById('menu3').style.display='none';return false;">Anúncios</a>
-<a href="#" onclick="proAtendimento();document.getElementById('menu3').style.display='none';return false;">Falar connosco</a>
-<a href="#" onclick="proShare();document.getElementById('menu3').style.display='none';return false;">Partilhar para viralizar</a>
-<a href="#" onclick="window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank');document.getElementById('menu3').style.display='none';return false;">Partilhar no WhatsApp</a>
-<a href="#" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');document.getElementById('menu3').style.display='none';return false;">Partilhar no Facebook</a>
-<a href="#" onclick="if(navigator.clipboard){navigator.clipboard.writeText(location.href)}alert('Link copiado');document.getElementById('menu3').style.display='none';return false;">Copiar link dos amigos</a>
-</div>
-<script>
-function proAtendimento(){var m=document.getElementById('atendimentoModal');if(m){m.style.display='flex';}else{window.scrollTo({top:0,behavior:'smooth'});}}
-function proShare(){if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){});}else{window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank');}}
-(function(){
-var m=document.getElementById('menu3');
-if(!m) return;
-function fecha(){m.style.display='none';}
-function encontra(t){
-fecha();
-window.scrollTo(0,0);
-setTimeout(function(){
-var ok=false;
-try{ok=window.find(t);}catch(e){}
-if(!ok){
-try{
-var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-if(n.parentElement&&n.parentElement.closest&&n.parentElement.closest('#menu3'))return NodeFilter.FILTER_REJECT;
-return n.nodeValue.toLowerCase().indexOf(t.toLowerCase())>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
-}});
-var nd=w.nextNode();
-if(nd&&nd.parentElement){nd.parentElement.scrollIntoView({behavior:'smooth',block:'center'});ok=true;}
-}catch(e){}
-}
-if(!ok)alert('Não encontrei "' + t + '" nesta página.');
-},120);
-}
-function cria(txto,fn){
-var a=document.createElement('a');
-a.href='#';
-a.textContent=txto;
-a.onclick=function(e){e.preventDefault();fecha();fn();};
-m.appendChild(a);
-}
-cria('Procurar neste site',function(){var q=prompt('O que procura?');if(q)encontra(q);});
-cria('Procurar na internet',function(){var q=prompt('O que procura na internet?');if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');});
-cria('Ir para baixo',function(){window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});});
-cria('Letras maiores',function(){var c=parseFloat(getComputedStyle(document.body).fontSize)||16;document.body.style.fontSize=(c+2)+'px';});
-cria('Letras normais',function(){document.body.style.fontSize='';});
-cria('Ecrã inteiro',function(){if(document.fullscreenElement){document.exitFullscreen();}else if(document.documentElement.requestFullscreen){var p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){});}});
-cria('Imprimir página',function(){window.print();});
-cria('Atualizar página',function(){location.reload();});
-cria('Voltar atrás',function(){history.back();});
-cria('Ir à frente',function(){history.forward();});
-var nomes=['Fotos','Trabalhos','Serviços','Preços','Promoções','Novidades','Anúncios','Localização','Mapa','Horário','Contacto','Telefone','WhatsApp','Atendimento','Cliente','Pedido','Encomenda','Entrega','Qualidade','Garantia','Equipa','Sobre','Avaliações','Comentários','Perguntas','Ajuda','Facebook','Instagram','TikTok','YouTube','E-mail','Morada','Comprar','Vender','Pagar','Online','Moçambique','Cidade','Província','Termos','Privacidade','Apoio','Suporte','Galeria','Vídeos','Imagens','Ofertas','Descontos','Novo','Popular','Top'];
-nomes.forEach(function(n){cria(n,function(){encontra(n);});});
-})();
-</script> 
+let t=setInterval(()=>{a[i].style.display='none';i++;if(i>=a.length){clearInterval(t);document.getElementById('intro').style.display='none}else{a[i].style.display='block'}},2000); </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://cdn.tailwindcss.com">     
 <style>
