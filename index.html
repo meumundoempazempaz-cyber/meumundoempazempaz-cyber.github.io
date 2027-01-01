@@ -9,36 +9,67 @@
 <link rel="manifest" href="./manifest.json">
 <title>Meu mundo em paz — APP Super ++</title><meta property="og:image" content="https://meumundoempazempaz-cyber.github.io/IMG-20261212-WA4901.jpg">
 </head><body><style>
-:root{--p1:#7c3aed;--p2:#06b6d4;--p3:#f59e0b;--wa:#25d366}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,Arial,sans-serif!important;font-size:17px!important;line-height:1.7!important;letter-spacing:.2px!important;color:#fff!important;background:radial-gradient(900px 500px at 15% 0%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 500px at 90% 10%,rgba(6,182,212,.28),transparent 60%),radial-gradient(700px 600px at 50% 100%,rgba(245,158,11,.20),transparent 60%),#070812!important}
-img{max-width:100%!important;height:auto!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(0,0,0,.38)!important}
-p,span,a,button,li,div{line-height:1.65!important}
-button,a{-webkit-tap-highlight-color:transparent}
-.pro-img{animation:proFade .8s ease both}
-@keyframes proFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.pro-menu-btn{position:fixed;top:14px;right:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,15,30,.72);color:#fff;font-size:26px;line-height:1;backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.4);cursor:pointer}
-.pro-menu{position:fixed;top:70px;right:14px;z-index:9999;width:210px;padding:10px;border-radius:20px;background:rgba(15,15,30,.92);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
-.pro-menu.on{display:block;animation:proFade .25s ease both}
-.pro-menu button{display:block;width:100%;text-align:left;padding:13px 14px;margin:4px 0;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer}
-.pro-menu button:active{transform:scale(.98)}
-.pro-float{position:fixed;z-index:9999;border:0;cursor:pointer;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
-.pro-wa{right:14px;bottom:16px;padding:14px 18px;border-radius:999px;background:linear-gradient(135deg,var(--wa),#128c7e);font-size:16px;font-weight:800}
-.pro-top{left:14px;bottom:16px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));font-size:22px;font-weight:900}
-.pro-float:active{transform:scale(.96)}
-@media(max-width:640px){body{font-size:16px!important}.pro-wa{padding:13px 16px}}
+.pro-menu-btn,.pro-menu,.pro-float{display:none!important}
+#menu3 a{display:block;color:#fff;text-decoration:none;padding:13px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.14)}
+#menu3 a:last-child{border-bottom:none}
 </style>
-<button class="pro-menu-btn" onclick="document.getElementById('proMenu').classList.toggle('on')" aria-label="Menu">⋮</button>
-<div id="proMenu" class="pro-menu">
-<button onclick="window.scrollTo({top:0,behavior:'smooth'});document.getElementById('proMenu').classList.remove('on')">Início</button>
-<button onclick="var i=document.querySelector('img');if(i)i.scrollIntoView({behavior:'smooth'});document.getElementById('proMenu').classList.remove('on')">Ver fotos</button>
-<button onclick="proAtendimento()">Atendimento</button>
+<button onclick="var m=document.getElementById('menu3');m.style.display=m.style.display=='block'?'none':'block'" style="position:fixed;top:12px;right:12px;z-index:99999;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.72);color:#fff;font-size:24px;">⋮</button>
+<div id="menu3" style="display:none;position:fixed;top:62px;right:12px;z-index:99999;width:220px;max-height:75vh;overflow:auto;background:#111827;border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:Arial,sans-serif;">
+<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});document.getElementById('menu3').style.display='none';return false;">Início</a>
+<a href="#" onclick="var i=document.querySelector('img');if(i)i.scrollIntoView({behavior:'smooth'});document.getElementById('menu3').style.display='none';return false;">Trabalhos e fotos</a>
+<a href="#" onclick="var a=document.querySelector('ins');if(a)a.scrollIntoView({behavior:'smooth'});document.getElementById('menu3').style.display='none';return false;">Anúncios</a>
+<a href="#" onclick="proAtendimento();document.getElementById('menu3').style.display='none';return false;">Falar connosco</a>
+<a href="#" onclick="proShare();document.getElementById('menu3').style.display='none';return false;">Partilhar para viralizar</a>
+<a href="#" onclick="window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank');document.getElementById('menu3').style.display='none';return false;">Partilhar no WhatsApp</a>
+<a href="#" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');document.getElementById('menu3').style.display='none';return false;">Partilhar no Facebook</a>
+<a href="#" onclick="if(navigator.clipboard){navigator.clipboard.writeText(location.href)}alert('Link copiado');document.getElementById('menu3').style.display='none';return false;">Copiar link dos amigos</a>
 </div>
-<button class="pro-float pro-wa" onclick="proAtendimento()">WhatsApp</button>
-<button class="pro-float pro-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar acima">↑</button>
 <script>
-function proAtendimento(){var m=document.getElementById('atendimentoModal');if(m){m.style.display='flex'}else{window.scrollTo({top:0,behavior:'smooth'})}}
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img').forEach(function(x){x.classList.add('pro-img')})});
+function proAtendimento(){var m=document.getElementById('atendimentoModal');if(m){m.style.display='flex';}else{window.scrollTo({top:0,behavior:'smooth'});}}
+function proShare(){if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){});}else{window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank');}}
+(function(){
+var m=document.getElementById('menu3');
+if(!m) return;
+function fecha(){m.style.display='none';}
+function encontra(t){
+fecha();
+window.scrollTo(0,0);
+setTimeout(function(){
+var ok=false;
+try{ok=window.find(t);}catch(e){}
+if(!ok){
+try{
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+if(n.parentElement&&n.parentElement.closest&&n.parentElement.closest('#menu3'))return NodeFilter.FILTER_REJECT;
+return n.nodeValue.toLowerCase().indexOf(t.toLowerCase())>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+}});
+var nd=w.nextNode();
+if(nd&&nd.parentElement){nd.parentElement.scrollIntoView({behavior:'smooth',block:'center'});ok=true;}
+}catch(e){}
+}
+if(!ok)alert('Não encontrei "' + t + '" nesta página.');
+},120);
+}
+function cria(txto,fn){
+var a=document.createElement('a');
+a.href='#';
+a.textContent=txto;
+a.onclick=function(e){e.preventDefault();fecha();fn();};
+m.appendChild(a);
+}
+cria('Procurar neste site',function(){var q=prompt('O que procura?');if(q)encontra(q);});
+cria('Procurar na internet',function(){var q=prompt('O que procura na internet?');if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');});
+cria('Ir para baixo',function(){window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});});
+cria('Letras maiores',function(){var c=parseFloat(getComputedStyle(document.body).fontSize)||16;document.body.style.fontSize=(c+2)+'px';});
+cria('Letras normais',function(){document.body.style.fontSize='';});
+cria('Ecrã inteiro',function(){if(document.fullscreenElement){document.exitFullscreen();}else if(document.documentElement.requestFullscreen){var p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){});}});
+cria('Imprimir página',function(){window.print();});
+cria('Atualizar página',function(){location.reload();});
+cria('Voltar atrás',function(){history.back();});
+cria('Ir à frente',function(){history.forward();});
+var nomes=['Fotos','Trabalhos','Serviços','Preços','Promoções','Novidades','Anúncios','Localização','Mapa','Horário','Contacto','Telefone','WhatsApp','Atendimento','Cliente','Pedido','Encomenda','Entrega','Qualidade','Garantia','Equipa','Sobre','Avaliações','Comentários','Perguntas','Ajuda','Facebook','Instagram','TikTok','YouTube','E-mail','Morada','Comprar','Vender','Pagar','Online','Moçambique','Cidade','Província','Termos','Privacidade','Apoio','Suporte','Galeria','Vídeos','Imagens','Ofertas','Descontos','Novo','Popular','Top'];
+nomes.forEach(function(n){cria(n,function(){encontra(n);});});
+})();
 </script><div id="intro" style="position:fixed;inset:0;z-index:9999;background:#000">
 <img src="IMG-20261231-WA9663.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <img src="IMG-20261231-WA0860.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
