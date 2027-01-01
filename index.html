@@ -8,7 +8,22 @@
 <meta name="theme-color" content="#0f3d5e">
 <link rel="manifest" href="./manifest.json">
 <title>Meu mundo em paz — APP Super ++</title><meta property="og:image" content="https://meumundoempazempaz-cyber.github.io/IMG-20261212-WA4901.jpg">
-</head><body><style>
+</head><body></body><div id="intro" style="position:fixed;inset:0;z-index:9999;background:#000">
+<img src="IMG-20261231-WA9663.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img src="IMG-20261231-WA0860.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img src="IMG-20261231-WA6094.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img src="IMG-20261231-WA4020.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img src="IMG-20261231-WA2495.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img src="IMG-20261231-WA9663.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> 
+</div>
+<script>
+let a=document.querySelectorAll('#intro img'),i=0;
+let t=setInterval(()=>{a[i].style.display='none';i++;if(i>=a.length){clearInterval(t);document.getElementById('intro').style.display='none'}else{a[i].style.display='block'}},2000);
+</script>
+<style>
+ins.adsbygoogle{display:block;margin:28px auto}
+</style>
+<style>
 .pro-menu-btn,.pro-menu,.pro-float{display:none!important}
 #menu3 a{display:block;color:#fff;text-decoration:none;padding:13px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.14)}
 #menu3 a:last-child{border-bottom:none}
@@ -70,17 +85,7 @@ cria('Ir à frente',function(){history.forward();});
 var nomes=['Fotos','Trabalhos','Serviços','Preços','Promoções','Novidades','Anúncios','Localização','Mapa','Horário','Contacto','Telefone','WhatsApp','Atendimento','Cliente','Pedido','Encomenda','Entrega','Qualidade','Garantia','Equipa','Sobre','Avaliações','Comentários','Perguntas','Ajuda','Facebook','Instagram','TikTok','YouTube','E-mail','Morada','Comprar','Vender','Pagar','Online','Moçambique','Cidade','Província','Termos','Privacidade','Apoio','Suporte','Galeria','Vídeos','Imagens','Ofertas','Descontos','Novo','Popular','Top'];
 nomes.forEach(function(n){cria(n,function(){encontra(n);});});
 })();
-</script><div id="intro" style="position:fixed;inset:0;z-index:9999;background:#000">
-<img src="IMG-20261231-WA9663.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<img src="IMG-20261231-WA0860.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<img src="IMG-20261231-WA6094.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<img src="IMG-20261231-WA4020.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<img src="IMG-20261231-WA2495.jpg" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>
-<script>
-let a=document.querySelectorAll('#intro img'),i=0;
-let t=setInterval(()=>{a[i].style.display='none';i++;if(i>=a.length){clearInterval(t);document.getElementById('intro').style.display='none'}else{a[i].style.display='block'}},2000);
-</script>
+</script> 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://cdn.tailwindcss.com">     
 <style>
