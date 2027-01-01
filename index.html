@@ -11,6 +11,75 @@
 </head><body><style>
 ins.adsbygoogle{display:block;margin:28px auto}
 .pro-menu-btn,.pro-menu,.pro-float{display:none!important}
+#menu9 a{display:block;color:#fff;text-decoration:none;padding:14px 12px;font-size:17px;border-bottom:1px solid rgba(255,255,255,.14)}
+#defs9{background:#0b1220;border-radius:12px;margin:8px 0;padding:4px}
+#defs9 a{font-size:15px;padding:12px}
+.defTit{color:#fbbf24;font-size:13px;font-weight:bold;padding:10px 12px 2px}
+</style>
+<button onclick="var m=document.getElementById('menu9');m.style.display=m.style.display=='block'?'none':'block'" style="position:fixed;top:12px;right:12px;z-index:99999;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.72);color:#fff;font-size:24px;">⋮</button>
+<div id="menu9" style="display:none;position:fixed;top:62px;right:12px;z-index:99999;width:220px;max-height:75vh;overflow:auto;background:#111827;border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:Arial,sans-serif;">
+<a href="#" onclick="document.getElementById('menu9').style.display='none';window.scrollTo({top:0,behavior:'smooth'});return false;">Início</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';var i=document.getElementById('intro')||document.querySelector('img');if(i)i.scrollIntoView({behavior:'smooth'});else alert('Foto não encontrada nesta página.');return false;">Trabalhos e fotos</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';var a=document.querySelector('ins.adsbygoogle')||document.querySelector('ins');if(a&&a.offsetHeight>0){a.scrollIntoView({behavior:'smooth',block:'center'});}else alert('Anúncio ainda a carregar.');return false;">Anúncios</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';var m=document.getElementById('atendimentoModal');if(m){m.style.display='flex';}else{window.open('https://wa.me/?text='+encodeURIComponent('Olá, vim pelo site: '+location.href),'_blank');}return false;">Falar connosco</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){});}else{window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank');}return false;">Partilhar para viralizar</a>
+<a href="#" onclick="var d=document.getElementById('defs9');d.style.display=d.style.display=='block'?'none':'block';return false;">⚙ Definições</a>
+<div id="defs9" style="display:none">
+<div class="defTit">Idioma (Google Tradutor)</div>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';window.open('https://translate.google.com/translate?sl=auto&tl=pt&u='+encodeURIComponent(location.href),'_blank');return false;">Português</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';window.open('https://translate.google.com/translate?sl=auto&tl=en&u='+encodeURIComponent(location.href),'_blank');return false;">English</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';window.open('https://translate.google.com/translate?sl=auto&tl=fr&u='+encodeURIComponent(location.href),'_blank');return false;">Français</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';window.open('https://translate.google.com/translate?sl=auto&tl=es&u='+encodeURIComponent(location.href),'_blank');return false;">Español</a>
+<div class="defTit">Texto e ecrã</div>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';var c=parseFloat(getComputedStyle(document.body).fontSize)||16;document.body.style.fontSize=(c+2)+'px';return false;">Letras maiores</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';document.body.style.fontSize='';return false;">Letras normais</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';if(document.fullscreenElement){document.exitFullscreen();}else{var p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){});}return false;">Ecrã inteiro</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';location.reload();return false;">Atualizar página</a>
+<div class="defTit">Página</div>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';var q=prompt('O que procura?');if(q&&!window.find(q))alert('Não encontrei nesta página.');return false;">Procurar neste site</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';window.print();return false;">Imprimir página</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';history.back();return false;">Voltar atrás</a>
+<a href="#" onclick="document.getElementById('menu9').style.display='none';if(navigator.clipboard){navigator.clipboard.writeText(location.href);}alert('Link copiado');return false;">Copiar link</a>
+</div>
+</div>
+<script>
+(function(){
+var defs=document.getElementById('defs9');
+if(!defs)return;
+var tit=document.createElement('div');
+tit.className='defTit';
+tit.textContent='Procurar por palavra';
+defs.appendChild(tit);
+var nomes=['Fotos','Trabalhos','Serviços','Preços','Promoções','Novidades','Anúncios','Localização','Mapa','Horário','Contacto','Telefone','WhatsApp','Atendimento','Cliente','Pedido','Encomenda','Entrega','Qualidade','Garantia','Equipa','Sobre','Avaliações','Comentários','Perguntas','Ajuda','Facebook','Instagram','TikTok','YouTube','E-mail','Morada','Comprar','Vender','Pagar','Online','Moçambique','Cidade','Província','Termos','Privacidade','Apoio','Suporte','Galeria','Vídeos','Imagens','Ofertas','Descontos','Novo','Popular','Top'];
+nomes.forEach(function(n){
+var a=document.createElement('a');
+a.href='#';
+a.textContent=n;
+a.onclick=function(e){
+e.preventDefault();
+document.getElementById('menu9').style.display='none';
+window.scrollTo(0,0);
+setTimeout(function(){
+try{
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(x){
+var p=x.parentElement;
+if(!p)return NodeFilter.FILTER_REJECT;
+if(p.tagName=='SCRIPT'||p.tagName=='STYLE'||p.tagName=='TEXTAREA')return NodeFilter.FILTER_REJECT;
+if(p.closest&&(p.closest('#menu9')||p.closest('#menu3')))return NodeFilter.FILTER_REJECT;
+return x.nodeValue.toLowerCase().indexOf(n.toLowerCase())>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+}});
+var nd=w.nextNode();
+if(nd&&nd.parentElement){nd.parentElement.scrollIntoView({behavior:'smooth',block:'center'});}
+else alert('Não encontrei "'+n+'" nesta página.');
+}catch(err){alert('Não encontrei "'+n+'" nesta página.');}
+},150);
+};
+defs.appendChild(a);
+});
+})();
+</script><style>
+ins.adsbygoogle{display:block;margin:28px auto}
+.pro-menu-btn,.pro-menu,.pro-float{display:none!important}
 #menu3 a{display:block;color:#fff;text-decoration:none;padding:14px 12px;font-size:17px;border-bottom:1px solid rgba(255,255,255,.14)}
 #menu3 a:last-child{border-bottom:none}
 #defs3{background:#0b1220;border-radius:12px;margin:8px 0;padding:4px}
